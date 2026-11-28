@@ -165,7 +165,7 @@ detail.
 
 ### Disconnects
 
-If a seat has not joined when the lobby expires, the game reports the missing seat and ends without scores. A player that drops mid-match can rejoin. The simulation records zero actuator masks for each missed turn. A model seat that submits no valid directive during an entire match receives an unscored failure.
+If a seat has not joined when the lobby expires, the game reports the missing seat and ends without scores. A player that drops mid-match can rejoin. The simulation records zero actuator masks for each missed turn. A model seat that submits no valid directive during an entire match receives an unscored failure. If that seat reports an infrastructure outage, the outcome is `episode_inconclusive`, even if it also submitted malformed replies. Without an outage, malformed replies yield `player_error`.
 
 ## Determinism
 
