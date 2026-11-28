@@ -78,11 +78,8 @@ for attack in ("teacher", "human", "mismatch"):
                     )
                 )
             assert game.wait(timeout=90) == 0
-            decisions = [
-                json.loads(line)
-                for line in (output / "trajectory.jsonl").read_text().splitlines()
-                if json.loads(line)["event_type"] == "decision"
-            ]
+            events = [json.loads(line) for line in (output / "trajectory.jsonl").read_text().splitlines()]
+            decisions = [event for event in events if event["event_type"] == "decision"]
             assert len(decisions) == 4
             for decision in decisions:
                 if attack == "mismatch":
@@ -103,14 +100,19 @@ for attack in ("teacher", "human", "mismatch"):
                         attempt["origin"] == "unknown"
                         for attempt in decision["attempts"]
                     )
-            subprocess.run(
-                [
-                    REPLAY_CHECK,
-                    str(output / "replay.bitreplay"),
-                    str(output / "trajectory.jsonl"),
-                ],
-                check=True,
-            )
+            if attack == "mismatch":
+                assert events[-1]["status"] == "failed"
+                assert not (output / "results.json").exists()
+                assert not (output / "replay.bitreplay").exists()
+            else:
+                subprocess.run(
+                    [
+                        REPLAY_CHECK,
+                        str(output / "replay.bitreplay"),
+                        str(output / "trajectory.jsonl"),
+                    ],
+                    check=True,
+                )
             print(attack, "four actual socket macros passed", flush=True)
         finally:
             for process in processes:
