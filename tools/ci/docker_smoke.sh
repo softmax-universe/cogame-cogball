@@ -204,7 +204,7 @@ for ((slot = 0; slot < seats; slot++)); do
   eval "pcmd=( $(cat "${work_dir}/cmd-${slot}.args") )"
   if [ -n "${COWORLD_LLM_ENDPOINT:-}" ] && [[ " ${penv[*]} " == *"PLAYER_PROMPT="* ]]; then
     penv+=(-e "COWORLD_LLM_ENDPOINT=${COWORLD_LLM_ENDPOINT}"
-      -e "COWORLD_LLM_MODEL=${COWORLD_LLM_MODEL:-anthropic/claude-haiku-4.5}")
+      -e "COWORLD_LLM_MODEL=${COWORLD_LLM_MODEL:-anthropic/claude-haiku-5.5}")
   fi
   docker run -d --name "${prefix}-p${slot}" --network "${network}" \
     -e COWORLD_PLAYER_WS_URL="ws://${prefix}-game:${port}/player?slot=${slot}&token=token-${slot}" \
