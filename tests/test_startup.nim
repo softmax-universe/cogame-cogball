@@ -152,14 +152,14 @@ proc hostedPromptUsesTheSidecar() =
   let oldEndpoint = getEnv("COWORLD_LLM_ENDPOINT")
   let oldModel = getEnv("COWORLD_LLM_MODEL")
   putEnv("COWORLD_LLM_ENDPOINT", "http://127.0.0.1:9100/")
-  putEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5")
+  putEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5")
   let request = newLlmClient(defaultGameConfig()).requestFor("rules", "private view", 0)
   doAssert request.url == "http://127.0.0.1:9100/v1/messages"
   doAssert request.headers["anthropic-version"] == "2023-06-01"
   doAssert request.headers["authorization"].len == 0
   doAssert request.headers["x-api-key"].len == 0
   let body = parseJson(request.body)
-  doAssert body["model"].getStr() == "anthropic/claude-haiku-4.5"
+  doAssert body["model"].getStr() == "anthropic/claude-haiku-5.5"
   doAssert not body.hasKey("anthropic_version")
   putEnv("COWORLD_LLM_ENDPOINT", oldEndpoint)
   putEnv("COWORLD_LLM_MODEL", oldModel)

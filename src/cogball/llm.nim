@@ -37,7 +37,7 @@ proc newLlmClient*(config: GameConfig): LlmClient =
     raise newException(ValueError, "COWORLD_LLM_TEMPERATURE must be finite and in 0..1")
   result.sidecarEndpoint = getEnv("COWORLD_LLM_ENDPOINT").strip().strip(
     chars = {'/'}, leading = false)
-  result.model = getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5")
+  result.model = getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5")
   if result.model.len == 0 or result.maxOutputTokens <= 0:
     raise newException(ValueError, "native model and positive token budget are required")
   result.disabled = result.sidecarEndpoint.len == 0
